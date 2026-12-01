@@ -6,13 +6,14 @@ st.title("Penjualan Kantin")
 st.caption("Aplikasi untuk memantau penjualan")
 
 # Membaca dataset dan hitung omzet penjualan
-data = pd.read.csv(Path(__file__).with_name("penjualan_kantin.csv"),parse_dates=["tanggal"])
+data = pd.read_csv(Path(__file__).with_name("penjualan_kantin.csv"), parse_dates=["tanggal"])
 data["omzet"] = data["harga_satuan"] * data["jumlah"]
 
 # Filter di sidebar
-periode = st.sidebar.date_input("Pilih Periode Tanggal"), value=(data["tanggal"].min(), data["tanggal"].max())
+periode = st.sidebar.date_input("Pilih Periode Tanggal", value=(data["tanggal"].min(), data["tanggal"].max()))
 
 if len(periode) != 2:
+
     st.info("Silahkan pilih periode tanggal yang valid.")
     st.stop()
 
